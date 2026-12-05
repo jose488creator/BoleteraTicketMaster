@@ -1,0 +1,74 @@
+
+<%@taglib prefix="c" uri="jakarta.tags.core"%>
+
+<c:url value="/eventos" var="cartelera"/>
+<c:url value="/login" var="login"/>
+<c:url value="/mis-pedidos" var="misPedidos"/>
+<c:url value="/perfil" var="miPerfil"/>
+<c:url value="/mi-lista" var="miLista"/>
+
+<header class="site-header">
+    <nav class="wrap nav nav-con-menu" aria-label="Navegaci&oacute;n principal">
+
+        <c:if test="${not empty sessionScope.usuarioId}">
+            <button type="button" class="nav-menu-toggle" aria-controls="enlaces-navegacion"
+                    aria-expanded="false" hidden>
+                <span class="nav-menu-icono" aria-hidden="true"></span>
+                <span class="sr-only">Menú de navegación</span>
+            </button>
+        </c:if>
+
+        <a class="brand" href="${cartelera}">
+            <span class="ticket" aria-hidden="true"></span>
+            Boletera
+        </a>
+
+        <div class="nav-actions">
+
+            <c:if test="${not empty sessionScope.usuarioId}">
+                <div class="nav-links" id="enlaces-navegacion">
+                    <c:if test="${sessionScope.administrador eq true}">
+                        <c:url value="/admin/eventos" var="panelAdministracion"/>
+                        <c:url value="/admin/usuarios" var="administrarUsuarios"/>
+                        <c:url value="/admin/estadisticas" var="estadisticas"/>
+
+                        <a href="${panelAdministracion}">Administración</a>
+                        <a href="${administrarUsuarios}">Administrar usuarios</a>
+                        <a href="${estadisticas}">Ventas</a>
+                    </c:if>
+                    <a href="${misPedidos}">Mis pedidos</a>
+                    <a href="${miPerfil}">Mi perfil</a>
+                    <a href="${miLista}">Mi lista</a>
+                </div>
+            </c:if>
+
+            <a href="${cartelera}">Cartelera</a>
+
+            <c:if test="${empty sessionScope.usuarioId}">
+                <a class="nav-login" href="${login}">Iniciar sesión</a>
+            </c:if>
+
+            <c:if test="${not empty sessionScope.usuarioId}">
+                <span class="nav-usuario">
+                    <c:out value="${sessionScope.usuarioNombre}"/>
+                </span>
+
+                <form method="post"
+                      action="${pageContext.request.contextPath}/logout"
+                      class="form-cerrar-sesion">
+
+                    <input type="hidden"
+                           name="token"
+                           value="<c:out value='${sessionScope.tokenSesion}'/>">
+
+                    <button type="submit" class="btn-cerrar-sesion">
+                        Cerrar sesión
+                    </button>
+                </form>
+            </c:if>
+        </div>
+    </nav>
+</header>
+<c:if test="${not empty sessionScope.usuarioId}">
+    <script src="<c:url value='/assets/menu-navegacion.js'><c:param name='v' value='panel-1'/></c:url>" defer></script>
+</c:if>

@@ -1,0 +1,17 @@
+<p>Orden de prueba pendiente.Valida por 24 horas desde su generación.</p>
+<dl>
+  <div><dt>Evento</dt><dd><c:out value="${ordenEvento}" /></dd></div>
+  <div><dt>Métodotodo de pago</dt><dd>${metodoPago eq 'oxxo' ? 'OXXO' : 'Transferencia'}</dd></div>
+  <div><dt>Importe</dt><dd>$<fmt:formatNumber value="${pagoTotal}" minFractionDigits="2" maxFractionDigits="2" /> MXN</dd></div>
+  <c:if test="${metodoPago eq 'transferencia'}">
+    <div><dt>Beneficiario y cuenta</dt><dd>TicketMasterMx 1234567891011123</dd></div>
+  </c:if>
+  <div><dt>Referencia</dt><dd><c:out value="${pagoReferencia}" /></dd></div>
+  <div><dt>Fecha limite de Pago</dt><dd><c:out value="${pagoLimite}" /> Ciudad de México</dd></div></dl>
+<c:if test="${metodoPago eq 'oxxo'}">
+  <svg xmlns="http://www.w3.org/2000/svg" width="408" height="64" viewBox="0 0 408 48" preserveAspectRatio="none" style="display:block;max-width:100%" role="img" aria-label="C&oacute;digo de barras de prueba para OXXO">
+    <rect width="408" height="48" fill="white" />
+    <path d="<c:out value='${pagoBarras}' />" fill="black" />
+  </svg>
+  <p>Muestra este Código en cualquier Sucursal de Oxxo</p>
+</c:if>

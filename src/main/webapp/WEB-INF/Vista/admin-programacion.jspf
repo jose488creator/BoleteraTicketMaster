@@ -1,0 +1,22 @@
+<input type="hidden" name="token" value="<c:out value='${sessionScope.tokenSesion}' />">
+<c:set var="horariosIngresados" value="${fn:length(paramValues.inicio)}" />
+<c:set var="cantidadHorarios" value="${recuperarProgramacion and horariosIngresados gt 0 and horariosIngresados le 100 ? horariosIngresados : 1}" />
+<label>Fecha
+  <input type="date" name="fecha" value="<c:out value="${recuperarProgramacion ? param.fecha : ''}" />" required>
+</label>
+<label hidden data-cantidad-funciones>Funciones del día
+  <input type="number" name="cantidadFunciones" min="1" max="100" value="${cantidadHorarios}" required disabled>
+</label>
+<div class="programacion-horarios" data-horarios>
+  <c:forEach var="indice" begin="0" end="${cantidadHorarios - 1}">
+    <fieldset class="programacion-funcion">
+      <legend>Horario</legend>
+      <label>Hora de inicio
+        <input type="time" name="inicio" value="<c:out value="${recuperarProgramacion ? paramValues.inicio[indice] : ''}" />" required>
+      </label>
+      <label data-hora-fin>Hora de fin
+        <input type="time" name="fin" value="<c:out value="${recuperarProgramacion ? paramValues.fin[indice] : ''}" />">
+      </label>
+    </fieldset>
+  </c:forEach>
+</div>

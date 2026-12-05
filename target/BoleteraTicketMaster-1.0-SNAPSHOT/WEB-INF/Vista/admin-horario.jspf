@@ -1,0 +1,16 @@
+<input type="hidden" name="token" value="<c:out value='${sessionScope.tokenSesion}' />">
+<c:set var="recuperarHorario" value="${param.accion eq 'horario'}" />
+<fmt:formatDate var="fechaGuardada" value="${funcion.fecha}" pattern="yyyy-MM-dd" />
+<fmt:formatDate var="inicioGuardado" value="${funcion.hora}" pattern="HH:mm" />
+<label>Fecha
+  <input type="date" name="fecha" value="<c:out value="${recuperarHorario ? param.fecha : fechaGuardada}" />" required>
+</label>
+<label>Hora de inicio
+  <input type="time" name="inicio" value="<c:out value="${recuperarHorario ? param.inicio : inicioGuardado}" />" required>
+</label>
+<c:if test="${funcion.requiereFin}">
+  <fmt:formatDate var="finGuardado" value="${funcion.horaFin}" pattern="HH:mm" />
+  <label>Hora de fin
+    <input type="time" name="fin" value="<c:out value="${recuperarHorario ? param.fin : finGuardado}" />" required>
+  </label>
+</c:if>
